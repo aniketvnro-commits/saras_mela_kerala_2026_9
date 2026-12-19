@@ -77,7 +77,7 @@ h1{top:calc(4.2% + var(--selector));left:6%;font-size:clamp(17px,4.9vw,30px);let
 @media print{#poster,.art,.tabs,.more,.print,.byline button{display:none}#book,.layout{display:block;padding:0}article{padding:0;font-size:11pt;line-height:1.4}article section{padding:12px 0}article h2{font-size:25pt}article h3{font-size:18pt}article section,.check,.instruction,.note,.facts{break-inside:avoid}.check{padding:3px 0}.nut div:first-child{color:#183e34}.facts{grid-template-columns:repeat(4,1fr)}#book:before{content:'Kerala – Kannur  ·  SARAS 2026  ·  Malappuram';display:block;padding-bottom:14px}}
 
 
-@media(max-width:760px),(max-aspect-ratio:1/1){.pick{width:94%;justify-content:center;white-space:normal}.pick button{line-height:1.16;font-size:clamp(11px,3.1vw,16px);text-align:left}.pick button:first-child{width:59%}.pick button:last-child{width:39%}.chicken .first{font-size:min(12vw,16cqh)}.chicken .last{font-size:min(15vw,20cqh)}} @media(max-width:760px),(max-aspect-ratio:1/1){.first,.chicken .first{font-size:min(13vw,15cqh)}.last{font-size:min(15vw,18cqh)}.pick button{height:var(--selector);padding:.15em .32em;gap:.35em}} .pick img,.options img,#switcher img,#portrait,.scene img{aspect-ratio:1;object-fit:contain}.pick button{white-space:normal;line-height:1.2}.art h2{overflow-wrap:anywhere}@media(max-width:760px),(max-aspect-ratio:1/1){.pick button:first-child,.pick button:last-child{width:49%;font-size:clamp(10px,2.9vw,16px)}.pick img{width:1.8em}.pick button{height:auto}.first,.last,.chicken .first,.chicken .last{font-size:min(12vw,15cqh)}h1{font-size:min(4.6vw,26px)}}</style></head><body>
+@media(max-width:760px),(max-aspect-ratio:1/1){.pick{width:94%;justify-content:center;white-space:normal}.pick button{line-height:1.16;font-size:clamp(11px,3.1vw,16px);text-align:left}.pick button:first-child{width:59%}.pick button:last-child{width:39%}.chicken .first{font-size:min(12vw,16cqh)}.chicken .last{font-size:min(15vw,20cqh)}} @media(max-width:760px),(max-aspect-ratio:1/1){.first,.chicken .first{font-size:min(13vw,15cqh)}.last{font-size:min(15vw,18cqh)}.pick button{height:var(--selector);padding:.15em .32em;gap:.35em}} .pick img,.options img,#switcher img,#portrait,.scene img{aspect-ratio:1;object-fit:contain}.pick button{white-space:normal;line-height:1.2}.art h2{overflow-wrap:anywhere}@media(max-width:760px),(max-aspect-ratio:1/1){.pick button:first-child,.pick button:last-child{width:49%;font-size:clamp(10px,2.9vw,16px)}.pick img{width:1.8em}.pick button{height:auto}.first,.last,.chicken .first,.chicken .last{font-size:min(12vw,15cqh)}h1{font-size:min(4.6vw,26px)}}.dietMark{display:inline-block;width:1.45em;height:1.45em;flex:none;vertical-align:middle;print-color-adjust:exact}.meta .dietMark{margin-right:.55em;vertical-align:-.34em}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <g id="arrow"><path d="M4 12h16m-7-7 7 7-7 7"/></g>
@@ -133,6 +133,10 @@ for(const btn of [el('.menu'),$('switcher')]){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&btn.getAttribute('aria-expanded')==='true'){toggle(btn,false);btn.focus();motion()}})
  btn.parentNode.addEventListener('focusout',e=>{if(e.relatedTarget&&!btn.parentNode.contains(e.relatedTarget))toggle(btn,false)})
 }
+function dietMark(q){
+ const veg=q.diet.trim().toLowerCase()==='vegetarian'
+ return '<svg class="dietMark" aria-hidden="true" viewBox="0 0 24 24" style="color:'+(veg?'#008135':'#914321')+'"><rect width="24" height="24" fill="white" rx="2"/><rect x="2" y="2" width="20" height="20" fill="white" stroke="currentColor" stroke-width="2"/>'+(veg?'<circle cx="12" cy="12" r="6" fill="currentColor"/>':'<path d="M12 5L19 18H5Z" fill="currentColor"/>')+'</svg>'
+}
 function paint(i){
  const q=data[i],other=data[1-i]
  document.body.style.setProperty('--tone',q.tone)
@@ -145,7 +149,7 @@ function paint(i){
  $('title').setAttribute('aria-label',q.name)
  $('summary').textContent=q.summary
 
- $('meta').textContent=q.diet+' · '+q.nutstr[0]+' kcal per serving'
+ $('meta').innerHTML=dietMark(q)+q.diet+' · '+q.nutstr[0]+' kcal per serving'
  document.body.classList.toggle('meat',q.diet.toLowerCase().startsWith('non'))
  for(const img of [$('bowl'),$('portrait'),el('#switcher img')])img.src=q.photo
  el('#switcher span').textContent=q.name
@@ -154,7 +158,7 @@ function paint(i){
  const facts=[['Prep',q.preptext],['Cook',q.cooktext],['Extra time',q.rest],['Serves','4']]
  const nutrients=['Energy','Protein','Carbs','Fat','Fibre','Calcium','Iron']
  $('details').innerHTML=`
- <div class="sectionTitle"><div class="label"><i></i>${q.diet}</div><button class="print" onclick="window.print()"><svg class="icon" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6zM17 10.5h1"/></svg>Print recipe</button></div>
+ <div class="sectionTitle"><div class="label">${dietMark(q)}${q.diet}</div><button class="print" onclick="window.print()"><svg class="icon" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6zM17 10.5h1"/></svg>Print recipe</button></div>
  <h2>${q.name}</h2><p>${q.desc}</p>
  <div class="facts">${facts.map(([k,v])=>'<span>'+k+'<b>'+v+'</b></span>').join('')}</div>
  <section id="history"><div class="chapter">01</div><h3>History of the dish</h3><p>${q.history}</p></section>
